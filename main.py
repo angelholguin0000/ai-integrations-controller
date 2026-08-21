@@ -35,7 +35,57 @@ def main():
 
     print(f"connected securely as {display_name}.") 
     
+    devices_response = spotify.devices()
+    devices = devices_response.get("devices", [])
 
+    print(f"Found {len(devices)} Spotify device(s)")
+
+    if not devices:
+        print("No Spotify playback devices are currently available.")
+        return
+    
+    for device in devices:
+        name = device.get("name", "Unknown decive")
+        device_type = device.get("type", "Unknown type")
+        is_active = device.get("is_active", False)
+        volume = device.get("volume_percent")
+
+        volume_text = f"{volume}%" if volume is not None else "Unknown"
+
+        print(
+            f"- {name} | type: {device_type} | "
+            f"Active: {is_active} | Volume: {volume_text}"
+        )
+
+    playback = spotify.current_playback()
+
+    if not playback:
+        print("No current Spotify playback information is available.")
+        return
+
+    is_playing = playback.get("is_playing", False)
+    playback_state = "Playing" if is_playing else "Paused"
+
+    print(f"Playback state: {playback_state}")
+
+    item = playback.get("item")
+
+    if not item:
+        print("No current track information is available.")
+        return
+
+    track_name = item.get("name", "Unknown track")
+    artists = item.get("artists", [])
+
+    artist_names = [] 
+
+    for artist in artists:
+        artist_names.append(artist.get("name", "Unknown artist"))
+
+    artists_text = ", ".join(artist_names) if artist_names else "Unknown artist"
+
+    print(f"Track: {track_name}")
+    print(f"Artist(s): {artists_text}")
 
 if __name__ == "__main__":
     main() 

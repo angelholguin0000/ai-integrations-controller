@@ -1,10 +1,9 @@
 # AI Integrations Controller
 
 A personal Python project for learning secure API authentication and building music playback controls with the Spotify Web API.
-
 ## Current Status
 
-The application now authenticates with Spotify through OAuth, securely loads local credentials, requests minimal playback permissions, and retrieves the authorized user's profile.
+The application securely authenticates with Spotify, lists available Spotify Connect devices, identifies active devices, and displays the current playback state, track, and credited artists.
 
 ## Current Features
 
@@ -12,7 +11,12 @@ The application now authenticates with Spotify through OAuth, securely loads loc
 - OAuth authorization through Spotify
 - Protected local token caching
 - Retrieval of the authorized Spotify profile
-- Validation for missing configuration values
+- Discovery of available Spotify Connect devices
+- Readable device name, type, active state, and volume output
+- Playing and paused state detection
+- Current track and credited artist display
+- Helpful handling for missing devices, playback, or track information
+
 
 ## Technologies
 
@@ -60,10 +64,11 @@ The public `.env.example` documents the required environment variables without c
 
 7. Approve the requested Spotify permissions in the browser.
 
+
 ## Roadmap
 
-- Detect active Spotify devices
-- Read the current playback state
-- Add play, pause, skip, and volume commands
-- Add an AI command-interpretation layer
-- Reuse the architecture for future integrations such as Notion
+- [x] Detect active Spotify devices
+- [x] Read the current playback state
+- [ ] Add play, pause, skip, and volume commands
+- [ ] Add an AI command-interpretation layer
+- [ ] Reuse the architecture for future integrations such as Notion
