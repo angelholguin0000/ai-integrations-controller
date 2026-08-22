@@ -12,19 +12,23 @@
 - Displayed device names, types, active states, and volumes.
 - Detected whether playback is playing or paused.
 - Displayed the current track and all credited artists.
-- Added helpful handling for missing devices, playback, and track information.
+- Refactored device, track, playback, and control logic into reusable functions.
+- Implemented safe interactive `toggle` and `exit` commands.
+- Implemented pause and resume control for the active Spotify device.
+- Successfully tested playback control on both the computer and a phone.
 
 ## Current State
 
-The application securely authenticates with Spotify and provides read-only information about available devices and current playback.
+The application securely authenticates with Spotify, displays available devices and current playback information, and can pause or resume playback on the active Spotify Connect device.
 
-Device discovery and playback-state reading are working locally.
+The code is organized into reusable functions, and cross-device playback control is working locally.
 
 ## Known Problems
 
 - Spotify’s device list is dynamic, so inactive devices may appear or disappear between requests.
-- The no-device and no-playback cases may be difficult to reproduce because Spotify Connect can retain devices temporarily.
+- Playback commands require an available active Spotify Connect device.
+- The program currently handles only one command per execution.
 
 ## Exact Next Step
 
-Begin the playback-control phase by organizing the existing code into small functions. Then implement and test a safe pause/resume command on the active device.
+Add explicit commands for pausing, resuming, skipping to the next track, and returning to the previous track. Then begin organizing command handling into a reusable function.
